@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Experiência escolar interativa sobre cegueira noturna, visão em baixa luz, tecnociência, robótica e programação."
+    />
+    <title>Cegueira Noturna | Rota de adaptação</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header" id="topo">
+      <a class="site-name" href="#inicio" aria-label="Voltar ao início">
+        Cegueira Noturna
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="main-menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-menu" id="main-menu" aria-label="Navegação principal">
+        <a href="#disciplinas">Disciplinas</a>
+        <a href="#flashcards">Flashcards</a>
+        <a href="#prototipo">Protótipo</a>
+        <a href="#circuito">Circuito</a>
+        <a href="#fontes">Fontes</a>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Experimento 01 · adaptação ao escuro</p>
+          <h1 id="hero-title">
+            Espere a noite
+            <span>chegar.</span>
+          </h1>
+          <p class="hero-intro">
+            Quando a luz diminui, os olhos mudam a forma de captar o ambiente.
+            Nesta rota, você vai perceber o que acontece quando essa adaptação
+            falha.
+          </p>
+        </div>
+
+        <div class="night-experiment reveal" data-delay="120">
+          <div class="experiment-status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="scene-status">Iluminação: fim de tarde</span>
+          </div>
+
+          <div
+            class="night-scene"
+            id="night-scene"
+            aria-label="Rua ilustrada durante o entardecer"
+          >
+            <div class="scene-sky" aria-hidden="true">
+              <span class="scene-star star-one"></span>
+              <span class="scene-star star-two"></span>
+              <span class="scene-star star-three"></span>
+              <span class="scene-star star-four"></span>
+              <span class="scene-moon"></span>
+            </div>
+
+            <div class="scene-buildings" aria-hidden="true">
+              <span class="building building-one"><i></i><i></i><i></i></span>
+              <span class="building building-two"><i></i><i></i></span>
+              <span class="building building-three"><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="street-light street-light-left" aria-hidden="true">
+              <span class="light-glow"></span>
+              <span class="light-head"></span>
+              <span class="light-post"></span>
+            </div>
+
+            <div class="street-light street-light-right" aria-hidden="true">
+              <span class="light-glow"></span>
+              <span class="light-head"></span>
+              <span class="light-post"></span>
+            </div>
+
+            <div class="route-sign" aria-hidden="true">
+              <span>RUA 08</span>
+            </div>
+
+            <div class="scene-street" aria-hidden="true">
+              <span class="road-line line-one"></span>
+              <span class="road-line line-two"></span>
+              <span class="road-line line-three"></span>
+              <span class="crosswalk"></span>
+            </div>
+
+            <div class="vision-mask" aria-hidden="true"></div>
+            <div class="scene-scan" aria-hidden="true"></div>
+          </div>
+
+          <div class="experiment-controls">
+            <button
+              class="primary-button"
+              id="toggle-night"
+              type="button"
+              aria-pressed="false"
+            >
+              <span>Reduzir iluminação</span>
+              <i aria-hidden="true">→</i>
+            </button>
+            <div class="light-meter" aria-label="Nível visual de iluminação">
+              <span>LUZ</span>
+              <div class="meter-track"><i id="light-meter-fill"></i></div>
+              <span>ESCURO</span>
+            </div>
+          </div>
+
+          <p class="education-note">
+            Representação educativa — não é um diagnóstico.
+          </p>
+        </div>
+
+        <a class="scroll-route" href="#entenda">
+          <span>Seguir a rota</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <section
+        class="quick-guide section-shell"
+        id="entenda"
+        aria-labelledby="guide-title"
+      >
+        <div class="section-heading reveal">
+          <p class="eyebrow">Antes de continuar</p>
+          <h2 id="guide-title">
+            Não é “não enxergar”. É demorar ou falhar ao enxergar com pouca luz.
+          </h2>
+        </div>
+
+        <div class="guide-route">
+          <article class="guide-stop reveal">
+            <span class="stop-code">01</span>
+            <div class="guide-symbol symbol-eye" aria-hidden="true">
+              <i></i>
+            </div>
+            <h3>É um sintoma</h3>
+            <p>
+              Cegueira noturna é a dificuldade de enxergar ou se adaptar em
+              ambientes escuros. Ela pode ter causas diferentes.
+            </p>
+          </article>
+
+          <div class="route-dash" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <article class="guide-stop reveal" data-delay="80">
+            <span class="stop-code">02</span>
+            <div class="guide-symbol symbol-rods" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+            <h3>Os bastonetes importam</h3>
+            <p>
+              Essas células da retina são muito sensíveis à luz fraca e ajudam
+              na orientação noturna.
+            </p>
+          </article>
+
+          <div class="route-dash" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <article class="guide-stop reveal" data-delay="160">
+            <span class="stop-code">03</span>
+            <div class="guide-symbol symbol-search" aria-hidden="true">
+              <i></i>
+            </div>
+            <h3>A causa precisa ser investigada</h3>
+            <p>
+              Miopia, catarata, alterações da retina, alguns medicamentos e
+              deficiência de vitamina A são possibilidades.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="flashcard-section"
+        id="flashcards"
+        aria-labelledby="flash-title"
+      >
+        <div class="flash-road-mark" aria-hidden="true"></div>
+        <div class="section-shell">
+          <div class="flash-intro reveal">
+            <div>
+              <p class="eyebrow light">Rota de revisão · seção principal</p>
+              <h2 id="flash-title">Dez placas para entender o caminho.</h2>
+              <p>
+                Cada placa traz uma pergunta. Abra, leia a resposta e avance
+                pela rota.
+              </p>
+            </div>
+
+            <div class="progress-panel" aria-live="polite">
+              <div class="progress-copy">
+                <span>Placas revisadas</span>
+                <strong><b id="reviewed-count">0</b>/10</strong>
+              </div>
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Progresso dos flashcards"
+                aria-valuemin="0"
+                aria-valuemax="10"
+                aria-valuenow="0"
+              >
+                <i id="flash-progress"></i>
+              </div>
+              <button class="reset-button" id="reset-cards" type="button">
+                Recomeçar
+              </button>
+            </div>
+          </div>
+
+          <div class="flash-complete" id="flash-complete" role="status" hidden>
+            <span aria-hidden="true">✓</span>
+            <p>
+              <strong>Rota completa.</strong> Você revisou os pontos essenciais
+              sobre visão noturna.
+            </p>
+          </div>
+
+          <div
+            class="flashcard-route"
+            id="flashcard-route"
+            aria-label="Flashcards sobre cegueira noturna"
+          >
+            <!-- Flashcards inseridos pelo JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="adaptation-lab section-shell"
+        id="simulador"
+        aria-labelledby="lab-title"
+      >
+        <div class="section-heading reveal">
+          <p class="eyebrow">Experimento 02 · uma retina em dois cenários</p>
+          <h2 id="lab-title">Abaixe a luz e observe quem assume o trabalho.</h2>
+        </div>
+
+        <div class="lab-layout">
+          <div class="lab-control reveal">
+            <label for="light-range">
+              Nível de iluminação
+              <strong id="light-value">70%</strong>
+            </label>
+            <input
+              id="light-range"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+              aria-describedby="lab-help"
+            />
+            <div class="range-labels" aria-hidden="true">
+              <span>Noite</span>
+              <span>Entardecer</span>
+              <span>Dia</span>
+            </div>
+            <p id="lab-help">
+              Mova o controle. A simulação compara a participação aproximada de
+              cones e bastonetes.
+            </p>
+
+            <div class="cell-meters">
+              <div class="cell-meter">
+                <div><span>Cones</span><b id="cone-value">70%</b></div>
+                <i><em id="cone-fill"></em></i>
+                <p>
+                  Trabalham melhor com mais luz e participam da percepção de
+                  cores.
+                </p>
+              </div>
+              <div class="cell-meter">
+                <div><span>Bastonetes</span><b id="rod-value">30%</b></div>
+                <i><em id="rod-fill"></em></i>
+                <p>
+                  São mais sensíveis à luz fraca e ajudam a perceber formas e
+                  movimento.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="retina-window reveal"
+            data-delay="100"
+            id="retina-window"
+            aria-live="polite"
+          >
+            <div class="retina-sky" aria-hidden="true">
+              <span class="retina-moon"></span>
+              <span class="retina-star rs-one"></span>
+              <span class="retina-star rs-two"></span>
+              <span class="retina-star rs-three"></span>
+            </div>
+            <div class="retina-landscape" aria-hidden="true">
+              <span class="retina-hill hill-back"></span>
+              <span class="retina-hill hill-front"></span>
+              <span class="retina-tree tree-one"></span>
+              <span class="retina-tree tree-two"></span>
+            </div>
+            <div class="retina-grain" aria-hidden="true"></div>
+            <div class="retina-caption">
+              <span id="retina-mode">Cenário claro</span>
+              <strong id="retina-message">Cones com maior participação</strong>
+            </div>
+          </div>
+        </div>
+
+        <p class="simulation-caveat reveal">
+          O gráfico simplifica um processo biológico complexo. A adaptação real
+          depende do tempo, da retina e da causa de cada alteração.
+        </p>
+      </section>
+
+      <section
+        class="disciplines"
+        id="disciplinas"
+        aria-labelledby="disciplines-title"
+      >
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow light">Três disciplinas, um processo</p>
+            <h2 id="disciplines-title">Da luz fraca até o dado comparável.</h2>
+          </div>
+
+          <div class="discipline-path">
+            <article class="discipline-step reveal">
+              <span class="discipline-number">01</span>
+              <div class="discipline-copy">
+                <p>Física e Tecnociência</p>
+                <h3>A luz inicia o sinal</h3>
+                <p>
+                  Poucos fótons chegam ao olho. Exames controlam a intensidade
+                  luminosa para estudar como a retina responde e se adapta.
+                </p>
+                <strong>gera um estímulo controlado</strong>
+              </div>
+              <div class="discipline-visual visual-photon" aria-hidden="true">
+                <i></i><i></i><i></i><span></span>
+              </div>
+            </article>
+
+            <div class="path-connector" aria-hidden="true"><i></i></div>
+
+            <article class="discipline-step reverse reveal" data-delay="80">
+              <span class="discipline-number">02</span>
+              <div class="discipline-copy">
+                <p>Robótica</p>
+                <h3>A máquina controla o escuro</h3>
+                <p>
+                  Sensores, motores e obturadores automatizados podem repetir
+                  tempos e movimentos com precisão durante o teste.
+                </p>
+                <strong>mantém o experimento estável</strong>
+              </div>
+              <div class="discipline-visual visual-machine" aria-hidden="true">
+                <span></span><i></i><b></b>
+              </div>
+            </article>
+
+            <div class="path-connector connector-reverse" aria-hidden="true">
+              <i></i>
+            </div>
+
+            <article class="discipline-step reveal" data-delay="160">
+              <span class="discipline-number">03</span>
+              <div class="discipline-copy">
+                <p>Programação</p>
+                <h3>O código mede a resposta</h3>
+                <p>
+                  O programa registra tempos, organiza resultados e compara
+                  diferentes níveis de luz sem substituir a avaliação
+                  profissional.
+                </p>
+                <strong>transforma resposta em dados</strong>
+              </div>
+              <div class="discipline-visual visual-code" aria-hidden="true">
+                <i></i><i></i><i></i><span></span>
+              </div>
+            </article>
+          </div>
+
+          <p class="discipline-equation reveal">
+            <span>Luz controlada</span>
+            <b>+</b>
+            <span>movimento preciso</span>
+            <b>+</b>
+            <span>código</span>
+            <i>=</i>
+            <strong>dados sobre adaptação ao escuro</strong>
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="numbers section-shell"
+        id="dados"
+        aria-labelledby="numbers-title"
+      >
+        <div class="section-heading reveal">
+          <p class="eyebrow">Em números</p>
+          <h2 id="numbers-title">Três recortes para dimensionar a pesquisa.</h2>
+          <p>
+            Os dados têm contextos diferentes; por isso, cada número aparece
+            junto de sua origem.
+          </p>
+        </div>
+
+        <div class="number-list">
+          <article class="number-item reveal">
+            <span class="number-index">A</span>
+            <strong>2,2 bilhões</strong>
+            <p>
+              de pessoas têm algum tipo de deficiência visual para perto ou
+              longe no mundo.
+            </p>
+            <a
+              href="https://www.who.int/westernpacific/newsroom/fact-sheets/detail/blindness-and-visual-impairment"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              OMS · 2026
+            </a>
+          </article>
+
+          <article class="number-item reveal" data-delay="80">
+            <span class="number-index">B</span>
+            <strong>14,73%</strong>
+            <p>
+              foi a prevalência estimada de deficiência de vitamina A entre
+              crianças e adolescentes de 165 países de renda baixa e média, para
+              2019.
+            </p>
+            <a
+              href="https://pubmed.ncbi.nlm.nih.gov/37565390/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Estudo indexado no PubMed · 2023
+            </a>
+          </article>
+
+          <article class="number-item reveal" data-delay="160">
+            <span class="number-index">C</span>
+            <strong>67 de 220</strong>
+            <p>
+              pacientes de uma amostra clínica tiveram redução da função noturna
+              apoiada por dois testes: eletrorretinografia e adaptação ao
+              escuro.
+            </p>
+            <a
+              href="https://pubmed.ncbi.nlm.nih.gov/31621038/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Estudo clínico · 2020
+            </a>
+          </article>
+        </div>
+
+        <p class="data-context reveal">
+          O segundo dado fala de uma possível causa da cegueira noturna, não da
+          frequência global do sintoma. O terceiro descreve uma amostra clínica
+          específica e não representa toda a população.
+        </p>
+      </section>
+
+      <section
+        class="prototype"
+        id="prototipo"
+        aria-labelledby="prototype-title"
+      >
+        <div class="prototype-grid section-shell">
+          <div class="prototype-copy reveal">
+            <p class="eyebrow light">Solução proposta · conceito educativo</p>
+            <h2 id="prototype-title">ROTA LÚMEN</h2>
+            <h3>Uma bancada para observar o tempo de adaptação.</h3>
+            <p>
+              A ideia é montar um percurso de luz controlada. LEDs reduzem o
+              brilho em etapas, um sensor confere a iluminação e um botão
+              registra quando o participante percebe uma forma.
+            </p>
+            <p>
+              A programação relaciona intensidade e tempo de resposta. Um
+              pequeno motor poderá mover um anteparo, tornando a sequência
+              repetível.
+            </p>
+
+            <ul
+              class="prototype-parts"
+              aria-label="Componentes possíveis do protótipo"
+            >
+              <li>Microcontrolador</li>
+              <li>LEDs com PWM</li>
+              <li>Sensor de luminosidade</li>
+              <li>Botão de resposta</li>
+              <li>Servo motor</li>
+              <li>Anteparo com formas</li>
+            </ul>
+
+            <div class="prototype-limit">
+              <strong>Limite importante</strong>
+              <p>
+                O protótipo demonstra controle de luz e coleta de dados. Ele não
+                diagnostica cegueira noturna e não substitui exames
+                oftalmológicos.
+              </p>
+            </div>
+          </div>
+
+          <div class="lumen-console reveal" data-delay="100">
+            <div class="console-top">
+              <span>ROTA LÚMEN / DEMO 01</span>
+              <i id="console-led" aria-hidden="true"></i>
+            </div>
+
+            <div class="console-screen" id="console-screen" aria-live="polite">
+              <div class="console-target" aria-hidden="true">
+                <span></span>
+              </div>
+              <div class="console-readout">
+                <p>LUMINOSIDADE</p>
+                <strong id="console-light">80%</strong>
+                <p>ESTADO</p>
+                <strong id="console-state">Aguardando</strong>
+              </div>
+              <div class="console-shutter" aria-hidden="true"></div>
+            </div>
+
+            <label class="console-range" for="prototype-range">
+              Controle de luz
+              <input
+                id="prototype-range"
+                type="range"
+                min="5"
+                max="100"
+                value="80"
+              />
+            </label>
+
+            <div class="console-actions">
+              <button id="run-prototype" class="console-button" type="button">
+                Iniciar sequência
+              </button>
+              <button
+                id="record-response"
+                class="console-button secondary"
+                type="button"
+                disabled
+              >
+                Registrar percepção
+              </button>
+            </div>
+
+            <p class="console-log" id="console-log">
+              Ajuste a luz ou inicie a sequência automática.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="records section-shell" aria-labelledby="records-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Bancada real</p>
+          <h2 id="records-title">O circuito saiu do desenho.</h2>
+          <p>
+            Quatro registros da montagem com Arduino e protoboard. Clique em uma
+            foto para ampliar.
+          </p>
+        </div>
+
+        <div class="record-grid">
+          <figure class="record-slot reveal">
+            <button
+              class="record-photo"
+              type="button"
+              data-photo-index="0"
+              aria-label="Ampliar registro 01 da montagem"
+            >
+              <img
+                src="imagens/montagem-01.jpeg"
+                alt="Montagem do circuito com Arduino, protoboard e fios"
+                loading="lazy"
+              />
+              <span aria-hidden="true">01</span>
+            </button>
+            <figcaption>Registro 01</figcaption>
+          </figure>
+          <figure class="record-slot reveal" data-delay="60">
+            <button
+              class="record-photo"
+              type="button"
+              data-photo-index="1"
+              aria-label="Ampliar registro 02 da montagem"
+            >
+              <img
+                src="imagens/montagem-02.jpeg"
+                alt="Conexões sendo conferidas na protoboard"
+                loading="lazy"
+              />
+              <span aria-hidden="true">02</span>
+            </button>
+            <figcaption>Registro 02</figcaption>
+          </figure>
+          <figure class="record-slot reveal" data-delay="120">
+            <button
+              class="record-photo"
+              type="button"
+              data-photo-index="2"
+              aria-label="Ampliar registro 03 da montagem"
+            >
+              <img
+                src="imagens/montagem-03.jpeg"
+                alt="Arduino e protoboard montados diante do esquema de conexão"
+                loading="lazy"
+              />
+              <span aria-hidden="true">03</span>
+            </button>
+            <figcaption>Registro 03</figcaption>
+          </figure>
+          <figure class="record-slot reveal" data-delay="180">
+            <button
+              class="record-photo"
+              type="button"
+              data-photo-index="3"
+              aria-label="Ampliar registro 04 da montagem"
+            >
+              <img
+                src="imagens/montagem-04.jpeg"
+                alt="Visão superior da protoboard ligada ao Arduino"
+                loading="lazy"
+              />
+              <span aria-hidden="true">04</span>
+            </button>
+            <figcaption>Registro 04</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div
+        class="photo-viewer"
+        id="photo-viewer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Visualizador dos registros"
+        hidden
+      >
+        <button
+          class="viewer-close"
+          id="viewer-close"
+          type="button"
+          aria-label="Fechar imagem"
+        >
+          ×
+        </button>
+        <button
+          class="viewer-arrow viewer-previous"
+          id="viewer-previous"
+          type="button"
+          aria-label="Imagem anterior"
+        >
+          ←
+        </button>
+        <figure>
+          <img
+            id="viewer-image"
+            src="imagens/montagem-01.jpeg"
+            alt="Registro ampliado da montagem"
+          />
+          <figcaption id="viewer-counter">01 / 04</figcaption>
+        </figure>
+        <button
+          class="viewer-arrow viewer-next"
+          id="viewer-next"
+          type="button"
+          aria-label="Próxima imagem"
+        >
+          →
+        </button>
+      </div>
+
+      <aside
+        class="attention section-shell reveal"
+        aria-label="Aviso educativo"
+      >
+        <div class="attention-mark" aria-hidden="true">!</div>
+        <div>
+          <p class="eyebrow">Atenção</p>
+          <h2>Piora da visão no escuro merece avaliação.</h2>
+          <p>
+            Dificuldade crescente para caminhar, perceber degraus ou dirigir à
+            noite precisa ser investigada por um oftalmologista. Este site é
+            educativo e não substitui consulta.
+          </p>
+          <p>
+            Suplementos de vitamina A não devem ser usados por conta própria:
+            excesso também pode fazer mal.
+          </p>
+        </div>
+      </aside>
+
+      <section
+        class="signal-journey section-shell"
+        id="circuito"
+        aria-labelledby="signal-title"
+      >
+        <div class="section-heading reveal">
+          <p class="eyebrow">Do circuito ao dado</p>
+          <h2 id="signal-title">Siga a viagem da luz até o registro.</h2>
+          <p>
+            Selecione uma etapa ou reproduza o fluxo completo para ver como
+            Física, Robótica e Programação se encontram.
+          </p>
+        </div>
+
+        <div class="signal-bench reveal">
+          <div class="signal-map" aria-hidden="true">
+            <div class="signal-wire"><i id="signal-pulse"></i></div>
+            <span class="signal-node active" data-signal-node="0"
+              ><b></b><em>LUZ</em></span
+            >
+            <span class="signal-node" data-signal-node="1"
+              ><b></b><em>SENSOR</em></span
+            >
+            <span class="signal-node" data-signal-node="2"
+              ><b></b><em>ARDUINO</em></span
+            >
+            <span class="signal-node" data-signal-node="3"
+              ><b></b><em>CÓDIGO</em></span
+            >
+            <span class="signal-node" data-signal-node="4"
+              ><b></b><em>DADO</em></span
+            >
+          </div>
+
+          <div class="signal-interface">
+            <div
+              class="signal-selector"
+              role="tablist"
+              aria-label="Etapas do circuito"
+            >
+              <button
+                class="active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-signal-step="0"
+              >
+                01 · Luz controlada
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-signal-step="1"
+              >
+                02 · Leitura do sensor
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-signal-step="2"
+              >
+                03 · Controle do Arduino
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-signal-step="3"
+              >
+                04 · Organização pelo código
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-signal-step="4"
+              >
+                05 · Registro do resultado
+              </button>
+            </div>
+
+            <article
+              class="signal-panel"
+              id="signal-panel"
+              tabindex="0"
+              aria-live="polite"
+            >
+              <span id="signal-number">ETAPA 01</span>
+              <p id="signal-discipline">Física e Tecnociência</p>
+              <h3 id="signal-heading">A luz cria o estímulo.</h3>
+              <p id="signal-description">
+                O LED varia de intensidade. Assim, o experimento representa
+                diferentes condições de iluminação de maneira controlada.
+              </p>
+              <div class="signal-reading">
+                <span>Fluxo</span>
+                <div><i id="signal-reading-fill"></i></div>
+                <strong id="signal-reading-value">20%</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="signal-footer">
+            <button
+              class="primary-button"
+              id="play-signal"
+              type="button"
+              aria-pressed="false"
+            >
+              <span>Reproduzir fluxo</span>
+              <i aria-hidden="true">→</i>
+            </button>
+            <p id="signal-status" aria-live="polite">
+              Etapa 1 de 5 · selecione um ponto para explorar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sources" id="fontes" aria-labelledby="sources-title">
+        <div class="section-shell">
+          <div class="section-heading reveal">
+            <p class="eyebrow light">Fontes utilizadas</p>
+            <h2 id="sources-title">Pesquisa que sustenta o projeto.</h2>
+            <p>
+              Links diretos consultados para a construção do conteúdo educativo.
+            </p>
+          </div>
+
+          <ol class="source-list">
+            <li class="reveal">
+              <span>01</span>
+              <div>
+                <h3>MedlinePlus</h3>
+                <p>
+                  Definição, dificuldades percebidas e causas da cegueira
+                  noturna.
+                </p>
+              </div>
+              <a
+                href="https://medlineplus.gov/ency/article/003039.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir fonte ↗</a
+              >
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <div>
+                <h3>National Eye Institute</h3>
+                <p>
+                  Visão noturna, adaptação à pouca luz e alterações da retina.
+                </p>
+              </div>
+              <a
+                href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/retinitis-pigmentosa"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir fonte ↗</a
+              >
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <div>
+                <h3>Organização Mundial da Saúde</h3>
+                <p>Panorama mundial da deficiência visual.</p>
+              </div>
+              <a
+                href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir fonte ↗</a
+              >
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <div>
+                <h3>PubMed</h3>
+                <p>
+                  Revisão sobre adaptometria ao escuro e avaliação da resposta
+                  visual.
+                </p>
+              </div>
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/40507504/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Abrir fonte ↗</a
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Cegueira Noturna · Física e Tecnociência + Robótica + Programação</p>
+      <a href="#topo">Voltar ao início ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
